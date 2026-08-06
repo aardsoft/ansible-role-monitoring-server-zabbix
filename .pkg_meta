@@ -1,0 +1,3 @@
+name=monitoring-server-zabbix
+public_release=1
+pkg_description="Zabbix server installation and configuration"
