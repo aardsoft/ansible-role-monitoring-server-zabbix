@@ -33,3 +33,14 @@ Example Playbook
     - hosts: zabbix-server
       roles:
         - monitoring-zabbix-server
+
+QEMU/KVM Monitoring
+----------------------------
+
+This role imports the `zbx_template_qemu_kvm.xml` Zabbix template automatically
+when the server role runs. The template provides LLD-based monitoring for
+QEMU/KVM instances including per-VM metrics and system bottleneck checks.
+
+The agent-side deployment (discovery script, UserParameter config) is handled by
+the `ansible-role-monitoring-agent-zabbix` role. See that role's README for
+setup instructions.
