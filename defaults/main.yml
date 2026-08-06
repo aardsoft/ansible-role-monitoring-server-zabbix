@@ -86,6 +86,13 @@ zabbix_default_templates:
     description: Template for Eaton 9130
     groups:
       - Infrastructure
+  qemu_kvm:
+    src: zbx_template_qemu_kvm.xml
+    type: xml
+    url: ""
+    description: Template QEMU KVM
+    groups:
+      - Virtualization
 
 # Optional
 # zabbix_server_repo_proxy: http://proxy:8080

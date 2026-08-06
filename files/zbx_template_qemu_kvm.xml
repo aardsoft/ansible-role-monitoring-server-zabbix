@@ -1,0 +1,299 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<zabbix_export>
+    <version>5.0</version>
+    <date>2026-07-08T11:00:00Z</date>
+    <groups>
+        <group>
+            <name>Templates</name>
+        </group>
+    </groups>
+    <templates>
+        <template>
+            <template>Template QEMU KVM</template>
+            <name>Template QEMU KVM</name>
+            <groups>
+                <group>
+                    <name>Templates</name>
+                </group>
+            </groups>
+            <applications>
+                <application>
+                    <name>QEMU</name>
+                </application>
+                <application>
+                    <name>System Bottlenecks</name>
+                </application>
+            </applications>
+            <items>
+                <item>
+                    <name>QEMU: Running VM count</name>
+                    <key>qemu.count</key>
+                    <delay>60s</delay>
+                    <value_type>UNSIGNED</value_type>
+                    <applications>
+                        <application>
+                            <name>QEMU</name>
+                        </application>
+                    </applications>
+                </item>
+                <item>
+                    <name>QEMU: Total RSS memory (KB)</name>
+                    <key>qemu.ram.total</key>
+                    <delay>60s</delay>
+                    <value_type>UNSIGNED</value_type>
+                    <units>KB</units>
+                    <applications>
+                        <application>
+                            <name>QEMU</name>
+                        </application>
+                    </applications>
+                </item>
+                <item>
+                    <name>System: File descriptors used</name>
+                    <key>system.fd.used</key>
+                    <delay>60s</delay>
+                    <value_type>UNSIGNED</value_type>
+                    <applications>
+                        <application>
+                            <name>System Bottlenecks</name>
+                        </application>
+                    </applications>
+                </item>
+                <item>
+                    <name>System: File descriptors max</name>
+                    <key>system.fd.max</key>
+                    <delay>300s</delay>
+                    <value_type>UNSIGNED</value_type>
+                    <applications>
+                        <application>
+                            <name>System Bottlenecks</name>
+                        </application>
+                    </applications>
+                </item>
+                <item>
+                    <name>System: File descriptors usage (%)</name>
+                    <key>system.fd.pct</key>
+                    <delay>60s</delay>
+                    <value_type>FLOAT</value_type>
+                    <units>%</units>
+                    <applications>
+                        <application>
+                            <name>System Bottlenecks</name>
+                        </application>
+                    </applications>
+                </item>
+                <item>
+                    <name>System: PIDs used</name>
+                    <key>system.pid.used</key>
+                    <delay>60s</delay>
+                    <value_type>UNSIGNED</value_type>
+                    <applications>
+                        <application>
+                            <name>System Bottlenecks</name>
+                        </application>
+                    </applications>
+                </item>
+                <item>
+                    <name>System: PID max</name>
+                    <key>system.pid.max</key>
+                    <delay>300s</delay>
+                    <value_type>UNSIGNED</value_type>
+                    <applications>
+                        <application>
+                            <name>System Bottlenecks</name>
+                        </application>
+                    </applications>
+                </item>
+                <item>
+                    <name>System: PID usage (%)</name>
+                    <key>system.pid.pct</key>
+                    <delay>60s</delay>
+                    <value_type>FLOAT</value_type>
+                    <units>%</units>
+                    <applications>
+                        <application>
+                            <name>System Bottlenecks</name>
+                        </application>
+                    </applications>
+                </item>
+                <item>
+                    <name>System: Inodes used (%) on /data</name>
+                    <key>vfs.inodes.pctused[/data]</key>
+                    <delay>300s</delay>
+                    <value_type>FLOAT</value_type>
+                    <units>%</units>
+                    <applications>
+                        <application>
+                            <name>System Bottlenecks</name>
+                        </application>
+                    </applications>
+                </item>
+                <item>
+                    <name>System: Inodes free on /data</name>
+                    <key>vfs.inodes.free[/data]</key>
+                    <delay>300s</delay>
+                    <value_type>UNSIGNED</value_type>
+                    <applications>
+                        <application>
+                            <name>System Bottlenecks</name>
+                        </application>
+                    </applications>
+                </item>
+                <item>
+                    <name>System: Kernel keys used</name>
+                    <key>kernel.keys.used</key>
+                    <delay>60s</delay>
+                    <value_type>UNSIGNED</value_type>
+                    <applications>
+                        <application>
+                            <name>System Bottlenecks</name>
+                        </application>
+                    </applications>
+                </item>
+                <item>
+                    <name>System: Kernel keys max</name>
+                    <key>kernel.keys.maxkeys</key>
+                    <delay>300s</delay>
+                    <value_type>UNSIGNED</value_type>
+                    <applications>
+                        <application>
+                            <name>System Bottlenecks</name>
+                        </application>
+                    </applications>
+                </item>
+                <item>
+                    <name>System: Kernel keys usage (%)</name>
+                    <key>kernel.keys.pct</key>
+                    <delay>60s</delay>
+                    <value_type>FLOAT</value_type>
+                    <units>%</units>
+                    <applications>
+                        <application>
+                            <name>System Bottlenecks</name>
+                        </application>
+                    </applications>
+                </item>
+            </items>
+            <discovery_rules>
+                <discovery_rule>
+                    <name>QEMU VM Discovery</name>
+                    <key>qemu.vm.discovery</key>
+                    <delay>60s</delay>
+                    <lifetime>1h</lifetime>
+                    <description>Discovers running QEMU/KVM instances</description>
+                    <item_prototypes>
+                        <item_prototype>
+                            <name>QEMU VM {#QNAME}: CPU usage</name>
+                            <key>qemu.vm.cpu[{#QPID}]</key>
+                            <delay>60s</delay>
+                            <value_type>FLOAT</value_type>
+                            <units>%</units>
+                            <applications>
+                                <application>
+                                    <name>QEMU</name>
+                                </application>
+                            </applications>
+                        </item_prototype>
+                        <item_prototype>
+                            <name>QEMU VM {#QNAME}: RSS memory (KB)</name>
+                            <key>qemu.vm.rss[{#QPID}]</key>
+                            <delay>60s</delay>
+                            <value_type>UNSIGNED</value_type>
+                            <units>KB</units>
+                            <applications>
+                                <application>
+                                    <name>QEMU</name>
+                                </application>
+                            </applications>
+                        </item_prototype>
+                        <item_prototype>
+                            <name>QEMU VM {#QNAME}: Open file descriptors</name>
+                            <key>qemu.vm.fds[{#QPID}]</key>
+                            <delay>60s</delay>
+                            <value_type>UNSIGNED</value_type>
+                            <applications>
+                                <application>
+                                    <name>QEMU</name>
+                                </application>
+                            </applications>
+                        </item_prototype>
+                        <item_prototype>
+                            <name>QEMU VM {#QNAME}: Thread count</name>
+                            <key>qemu.vm.threads[{#QPID}]</key>
+                            <delay>60s</delay>
+                            <value_type>UNSIGNED</value_type>
+                            <applications>
+                                <application>
+                                    <name>QEMU</name>
+                                </application>
+                            </applications>
+                        </item_prototype>
+                        <item_prototype>
+                            <name>QEMU VM {#QNAME}: Uptime (seconds)</name>
+                            <key>qemu.vm.uptime[{#QPID}]</key>
+                            <delay>60s</delay>
+                            <value_type>UNSIGNED</value_type>
+                            <units>s</units>
+                            <applications>
+                                <application>
+                                    <name>QEMU</name>
+                                </application>
+                            </applications>
+                        </item_prototype>
+                    </item_prototypes>
+                    <trigger_prototypes>
+                        <trigger_prototype>
+                            <expression>{Template QEMU KVM:qemu.vm.uptime[{#QPID}].last()}&gt;86400</expression>
+                            <name>QEMU VM {#QNAME}: Running longer than 24h (potential orphan)</name>
+                            <priority>WARNING</priority>
+                            <description>VM {#QNAME} (PID {#QPID}) has been running for more than 24 hours. This may indicate an orphaned VM that was not cleaned up after a test run.</description>
+                        </trigger_prototype>
+                        <trigger_prototype>
+                            <expression>{Template QEMU KVM:qemu.vm.rss[{#QPID}].last()}&gt;2097152</expression>
+                            <name>QEMU VM {#QNAME}: RSS exceeds 2GB</name>
+                            <priority>WARNING</priority>
+                            <description>VM {#QNAME} (PID {#QPID}) RSS memory exceeds 2GB (configured with 1024MB).</description>
+                        </trigger_prototype>
+                    </trigger_prototypes>
+                </discovery_rule>
+            </discovery_rules>
+        </template>
+    </templates>
+    <triggers>
+        <trigger>
+            <expression>{Template QEMU KVM:system.fd.pct.last()}&gt;80</expression>
+            <name>System: File descriptor usage above 80%</name>
+            <priority>HIGH</priority>
+        </trigger>
+        <trigger>
+            <expression>{Template QEMU KVM:system.fd.pct.last()}&gt;60</expression>
+            <name>System: File descriptor usage above 60%</name>
+            <priority>WARNING</priority>
+        </trigger>
+        <trigger>
+            <expression>{Template QEMU KVM:system.pid.pct.last()}&gt;80</expression>
+            <name>System: PID usage above 80%</name>
+            <priority>HIGH</priority>
+        </trigger>
+        <trigger>
+            <expression>{Template QEMU KVM:vfs.inodes.pctused[/data].last()}&gt;90</expression>
+            <name>System: Inode usage on /data above 90%</name>
+            <priority>HIGH</priority>
+        </trigger>
+        <trigger>
+            <expression>{Template QEMU KVM:vfs.inodes.pctused[/data].last()}&gt;80</expression>
+            <name>System: Inode usage on /data above 80%</name>
+            <priority>WARNING</priority>
+        </trigger>
+        <trigger>
+            <expression>{Template QEMU KVM:kernel.keys.pct.last()}&gt;80</expression>
+            <name>System: Kernel keys usage above 80%</name>
+            <priority>HIGH</priority>
+        </trigger>
+        <trigger>
+            <expression>{Template QEMU KVM:kernel.keys.pct.last()}&gt;60</expression>
+            <name>System: Kernel keys usage above 60%</name>
+            <priority>WARNING</priority>
+        </trigger>
+    </triggers>
+</zabbix_export>
